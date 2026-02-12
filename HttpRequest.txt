@@ -1,0 +1,18 @@
+define({ 
+
+ //Type your controller code here 
+  
+	 renamer1: function renamer1(){
+       var Label1 = this.view.Label1;
+       var httpClient = new voltmx.net.HttpRequest();
+    httpClient.open(constants.HTTP_METHOD_GET, "https://jsonplaceholder.typicode.com/todos/1");
+    httpClient.send();
+    httpClient.onReadyStateChange = function() {
+        if(httpClient.readyState == constants.HTTP_READY_STATE_DONE) {
+            var response = httpClient.response;
+            // Process response
+          Label1.text = response;
+        }
+    };
+ }
+ });

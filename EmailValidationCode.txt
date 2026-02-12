@@ -1,0 +1,1 @@
+this.view.txtEmail.text.search(/\S+@\S+\.\S+/) >= 0

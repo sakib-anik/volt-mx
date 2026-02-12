@@ -1,0 +1,41 @@
+modules / mdTouchID.js  | Project ==> editoraction
+
+=====================================
+
+//Type your code here
+function isTouchIDEnabled(){
+	var status = voltmx.localAuthentication.getStatusForAuthenticationMode(constants.LOCAL_AUTHENTICATION_MODE_TOUCH_ID);
+	
+	if (status === 5000) {
+		voltmx.localAuthentication.authenticate(constants.LOCAL_AUTHENTICATION_MODE_TOUCH_ID, touchID_return, {"promptMessage": "Place your finger on the bottom to login"});
+	}
+	else{
+		var msg = "Touch ID is not enabled on your devices";
+		voltmx.ui.Alert({
+			message: msg,
+			alertType: constants.ALERT_TYPE_INFO,
+			yesLabel: "Close"
+		}, {});
+	}
+}
+
+function touchID_return(status, message) {
+	if(status === 5000){
+		// voltmx.ui.Alert({
+			// message: "AUTHENTICATION SUCCESSFUL",
+			// alertType: constants.ALERT_TYPE_INFO,
+			// yesLabel: "Close"
+		// }, {});
+		// frmDashboard.show();
+		var nextForm = new voltmx.mvc.Navigation("frmDashboard");
+		nextForm.navigate();
+	}
+	else {
+		var messg = status+" : " + message;
+		voltmx.ui.Alert({
+			message: messg,
+			alertType: constants.ALERT_TYPE_INFO,
+			yesLabel: "Close"
+		}, {});
+	}
+}
